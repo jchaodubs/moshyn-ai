@@ -2,4 +2,4 @@
 
 Static site for Moshyn AI.
 
-Live at https://jchaodubs.github.io/moshyn-ai/
+Live at https://jeffrey-chao.com/moshyn-ai/

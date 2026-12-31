@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="800" fill="#141615"/>
+  <g fill="none" stroke="#3a403d" stroke-width="3">
+    <path d="M300 380L150 190M300 380L300 130M300 380L450 190M300 380L130 560M300 380L300 660M300 380L470 560"/>
+  </g>
+  <g fill="#1f2322" stroke="#73a89a" stroke-width="4">
+    <rect x="85" y="100" width="130" height="130" rx="24"/>
+    <rect x="235" y="55" width="130" height="130" rx="24"/>
+    <rect x="385" y="100" width="130" height="130" rx="24"/>
+    <rect x="65" y="500" width="130" height="130" rx="24"/>
+    <rect x="235" y="600" width="130" height="130" rx="24"/>
+    <rect x="405" y="500" width="130" height="130" rx="24"/>
+  </g>
+  <g fill="#fdfcfb" opacity=".8">
+    <circle cx="150" cy="165" r="24"/>
+    <circle cx="300" cy="120" r="24"/>
+    <circle cx="450" cy="165" r="24"/>
+    <circle cx="130" cy="565" r="24"/>
+    <circle cx="300" cy="665" r="24"/>
+    <circle cx="470" cy="565" r="24"/>
+  </g>
+  <circle cx="300" cy="380" r="95" fill="#1f2322" stroke="#ed313e" stroke-width="6"/>
+  <g fill="none" stroke="#fdfcfb" stroke-width="8" stroke-linecap="round">
+    <path d="M260 350h80M260 380h80M260 410h55"/>
+  </g>
+</svg>

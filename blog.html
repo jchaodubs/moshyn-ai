@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <base href="../">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Blog | Moshyn AI</title>
+        <meta name="description" content="Writing from the Moshyn AI team." />
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href="https://jchaodubs.github.io/moshyn-ai/blog/" />
+        <meta property="og:title" content="Moshyn AI blog" />
+        <meta property="og:description" content="Writing from the Moshyn AI team." />
+        <meta property="og:url" content="https://jchaodubs.github.io/moshyn-ai/blog/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Moshyn AI" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Moshyn AI blog" />
+        <meta name="twitter:description" content="Writing from the Moshyn AI team." />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        <link rel="icon" type="image/x-icon" href="redesign/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+        <link rel="manifest" href="redesign/site.webmanifest" />
+        <style>.marketing-site .landing__header { height: 88px !important; background: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0) 100%); } .marketing-site .landing__wordmark img { width: 180px !important; } .marketing-site .landing__stickman svg { width: 72px !important; overflow: visible; } .marketing-site .site-header__home svg { width: 34px !important; height: auto; filter: invert(1); }</style>
+        <style>.landing__whatsapp, .whatsapp-notice, .whatsapp-notice__overlay { display: none !important; }</style>
+        <script>
+            // Home-only local copy: every link leads to /# and nothing else.
+            (function () {
+                var HOME = '#';
+                var BLOG = 'blog/';
+                var removed = '.landing__whatsapp, .whatsapp-notice, .whatsapp-notice__overlay';
+                var moshynM = '<svg viewBox="0 0 100 110" data-moshyn-m="true" aria-hidden="true"><defs><mask id="landing-stickman-pen" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="150"><path d="M17 96C15 74 18 52 16 30C15 20 16 14 20 10" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:0ms;--pen-ms:420ms"></path><path d="M20 10C28 32 38 49 50 68" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:420ms;--pen-ms:360ms"></path><path d="M50 68C61 49 73 30 82 12" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:780ms;--pen-ms:360ms"></path><path d="M82 12C85 8 86 16 85 28C83 48 87 66 84 84C83 91 84 95 85 97" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:1140ms;--pen-ms:420ms"></path></mask><mask id="landing-stickman-dry" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="150"></mask></defs><image href="redesign/moshyn-m.svg" x="0" y="0" width="100" height="110" preserveAspectRatio="none" mask="url(#landing-stickman-pen)"></image></svg>';
+                function drawMoshynM(root) {
+                    var anchors = [];
+                    if (root.classList && (root.classList.contains('landing__stickman') || root.classList.contains('site-header__home'))) {
+                        anchors.push(root);
+                    }
+                    var found = root.querySelectorAll ? root.querySelectorAll('.landing__stickman, .site-header__home') : [];
+                    for (var i = 0; i < found.length; i++) anchors.push(found[i]);
+                    for (var j = 0; j < anchors.length; j++) {
+                        var anchor = anchors[j];
+                        if (!anchor.querySelector('[data-moshyn-m]')) {
+                            anchor.innerHTML = moshynM;
+                            anchor.setAttribute('aria-label', 'Moshyn home');
+                        }
+                    }
+                }
+                function homeOnly(root) {
+                    if (!root || root.nodeType !== 1) return;
+                    if (root.matches && root.matches(removed)) {
+                        root.remove();
+                        return;
+                    }
+                    var extras = root.querySelectorAll ? root.querySelectorAll(removed) : [];
+                    for (var k = 0; k < extras.length; k++) extras[k].remove();
+                    if (root.tagName === 'A') {
+                        var target = root.getAttribute('href') === BLOG ? BLOG : HOME;
+                        if (root.getAttribute('href') !== target) root.setAttribute('href', target);
+                    }
+                    var links = root.querySelectorAll ? root.querySelectorAll('a[href]') : [];
+                    for (var i = 0; i < links.length; i++) {
+                        var linkTarget = links[i].getAttribute('href') === BLOG ? BLOG : HOME;
+                        if (links[i].getAttribute('href') !== linkTarget) links[i].setAttribute('href', linkTarget);
+                    }
+                    drawMoshynM(root);
+                }
+                function watch() {
+                    homeOnly(document.body);
+                    new MutationObserver(function (changes) {
+                        for (var i = 0; i < changes.length; i++) {
+                            var change = changes[i];
+                            if (change.type === 'attributes') homeOnly(change.target);
+                            else for (var j = 0; j < change.addedNodes.length; j++) homeOnly(change.addedNodes[j]);
+                        }
+                    }).observe(document.documentElement, {
+                        subtree: true,
+                        childList: true,
+                        attributes: true,
+                        attributeFilter: ['href']
+                    });
+                }
+                if (document.body) watch();
+                else document.addEventListener('DOMContentLoaded', watch);
+                // Run before the page's own handlers so no link leaves home.
+                document.addEventListener('click', function (event) {
+                    var target = event.target;
+                    var link = target && target.closest ? target.closest('a') : null;
+                    if (!link) return;
+                    if (link.getAttribute('href') === BLOG) return;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    if (location.pathname === '/' && !location.search && location.hash === '#') return;
+                    location.href = HOME;
+                }, true);
+            })();
+        </script>
+        <script type="module" crossorigin src="assets/main-1ulYdM6t.js"></script>
+        <link rel="stylesheet" crossorigin href="assets/main-ilNWhLZ4.css">
+        <style>
+            .marketing-site .blog__posts { max-width: none; width: 100%; }
+            .blog-team {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: clamp(24px, 4vw, 64px);
+                justify-items: center;
+                width: 100%;
+            }
+            .blog-person { width: 100%; max-width: 280px; text-align: center; }
+            .blog-person__photo {
+                display: block;
+                width: 180px;
+                height: 180px;
+                aspect-ratio: 1 / 1;
+                margin: 0 auto 20px;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+            }
+            .blog-person__photo--high { object-position: center 25%; }
+            .blog-person__name {
+                margin: 0;
+                font-family: var(--font-sans);
+                font-size: 20px;
+                font-weight: 600;
+                color: var(--color-onyx-450);
+            }
+            .blog-person__role {
+                margin: 4px 0 12px;
+                font-family: var(--font-sans);
+                font-size: 14px;
+                color: var(--color-soot-400);
+            }
+            .blog-person__bio {
+                margin: 0;
+                font-family: var(--font-sans);
+                font-size: 15px;
+                line-height: 1.5;
+                color: var(--color-soot-400);
+            }
+            @media (max-width: 700px) {
+                .blog-team { grid-template-columns: 1fr; }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"><div class="marketing-site"><header class="site-header"><a href="#" class="site-header__home"><svg viewBox="0 0 100 110" data-moshyn-m="true" aria-hidden="true"><defs><mask id="landing-stickman-pen" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="150"><path d="M17 96C15 74 18 52 16 30C15 20 16 14 20 10" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:0ms;--pen-ms:420ms"></path><path d="M20 10C28 32 38 49 50 68" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:420ms;--pen-ms:360ms"></path><path d="M50 68C61 49 73 30 82 12" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:780ms;--pen-ms:360ms"></path><path d="M82 12C85 8 86 16 85 28C83 48 87 66 84 84C83 91 84 95 85 97" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--pen-down:1140ms;--pen-ms:420ms"></path></mask><mask id="landing-stickman-dry" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="150"></mask></defs><image href="redesign/moshyn-m.svg" x="0" y="0" width="100" height="110" preserveAspectRatio="none" mask="url(#landing-stickman-pen)"></image></svg></a><nav class="site-header__links"><a href="https://app.instinct.com/">Log in</a><a href="https://app.instinct.com/">Invite a friend</a></nav></header><main id="content" class="blog blog--feed"><h1 class="visually-hidden">Moshyn blog</h1><div class="blog__columns"><div class="blog__posts"><div class="blog-team">
+            <div class="blog-person">
+                <img class="blog-person__photo" src="redesign/team/maya.png" alt="Ian Dang" />
+                <h2 class="blog-person__name">Ian Dang</h2>
+                <p class="blog-person__role">Co-founder &amp; CEO</p>
+                <p class="blog-person__bio">Left an OU MS in computer science to build compilers for AI agents. Two-time ICPC world finalist and former research engineer at DeepMind. Built the retrieval stack at Salesforce before quitting. Now I work on giving coding agents a memory that survives the session. I like Photography, food crawling, and mentorship.</p>
+            </div>
+            <div class="blog-person">
+                <img class="blog-person__photo blog-person__photo--high" src="redesign/team/elias.png" alt="Jeffrey Chao" />
+                <h2 class="blog-person__name">Jeffrey Chao</h2>
+                <p class="blog-person__role">Co-founder &amp; CTO</p>
+                <p class="blog-person__bio">Dropped out of a UCSC master's program in computer science. Spent two years at Amazon as a mid-level engineer, putting security measures in place for hundreds of millions of customers before leaving. Now I work on small models that know when to ask for context. I like table tennis, swimming, and krillion.</p>
+            </div>
+            <div class="blog-person">
+                <img class="blog-person__photo blog-person__photo--high" src="redesign/team/priya.png" alt="Jacob Shin" />
+                <h2 class="blog-person__name">Jacob Shin</h2>
+                <p class="blog-person__role">Co-founder &amp; CFO</p>
+                <p class="blog-person__bio">Studied finance at the University of Georgia. Interned at Goldman Sachs and JPMorgan Chase as an investment banker. Raised approximately $200,000 through oil futures positions informed by erosion research near the Strait of Hormuz. Now I work on making agent memory feel invisible. I enjoy hiking, high-performance cars, golf, and collecting watches.</p>
+            </div>
+        </div></div></div><div class="legal-links"><p class="legal-links__copyright">Copyright © 2026 Moshyn AI, Inc.</p><nav aria-label="Legal" class="legal-links__nav"><div class="legal-links__list"><a href="blog/" aria-current="page">Blog</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of service</a><a href="mailto:support@instinct.com">Support</a></div><p class="legal-links__email"><a href="mailto:comms@instinct.com">comms@instinct.com</a></p></nav></div></main></div></div>
+        <script type="application/json" id="blog-posts" data-path="/blog">[]</script>
+        <script>
+            (function () {
+                var team = "<div class=\"blog-team\">\n            <div class=\"blog-person\">\n                <img class=\"blog-person__photo\" src=\"/redesign/team/maya.png\" alt=\"Ian Dang\" />\n                <h2 class=\"blog-person__name\">Ian Dang</h2>\n                <p class=\"blog-person__role\">Co-founder &amp; CEO</p>\n                <p class=\"blog-person__bio\">Left an OU MS in computer science to build compilers for AI agents. Two-time ICPC world finalist and former research engineer at DeepMind. Built the retrieval stack at Salesforce before quitting. Now I work on giving coding agents a memory that survives the session. I like Photography, food crawling, and mentorship.</p>\n            </div>\n            <div class=\"blog-person\">\n                <img class=\"blog-person__photo blog-person__photo--high\" src=\"/redesign/team/elias.png\" alt=\"Jeffrey Chao\" />\n                <h2 class=\"blog-person__name\">Jeffrey Chao</h2>\n                <p class=\"blog-person__role\">Co-founder &amp; CTO</p>\n                <p class=\"blog-person__bio\">Dropped out of a UCSC master's program in computer science. Spent two years at Amazon as a mid-level engineer, putting security measures in place for hundreds of millions of customers before leaving. Now I work on small models that know when to ask for context. I like table tennis, swimming, and krillion.</p>\n            </div>\n            <div class=\"blog-person\">\n                <img class=\"blog-person__photo blog-person__photo--high\" src=\"/redesign/team/priya.png\" alt=\"Jacob Shin\" />\n                <h2 class=\"blog-person__name\">Jacob Shin</h2>\n                <p class=\"blog-person__role\">Co-founder &amp; CFO</p>\n                <p class=\"blog-person__bio\">Studied finance at the University of Georgia. Interned at Goldman Sachs and JPMorgan Chase as an investment banker. Raised approximately $200,000 through oil futures positions informed by erosion research near the Strait of Hormuz. Now I work on making agent memory feel invisible. I enjoy hiking, high-performance cars, golf, and collecting watches.</p>\n            </div>\n        </div>";
+                function renderTeam() {
+                    var posts = document.querySelector('.blog__posts');
+                    if (posts && !posts.querySelector('.blog-team')) posts.innerHTML = team;
+                }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', renderTeam);
+                } else {
+                    renderTeam();
+                }
+                new MutationObserver(renderTeam).observe(document.documentElement, {
+                    subtree: true,
+                    childList: true
+                });
+            })();
+        </script>
+    </body>
+</html>
